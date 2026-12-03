@@ -1,0 +1,541 @@
+[
+  {
+    "id": "pre-print-inventory-validation",
+    "title": "Pre-print inventory validation",
+    "description": "extend existing Klipper checks to verify all required materials and quantities.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "filament-reservations",
+    "title": "Filament reservations",
+    "description": "allocate material to upcoming jobs.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "color-matching",
+    "title": "Color matching",
+    "description": "find the closest available color using perceptual color distance.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "material-substitution",
+    "title": "Material substitution",
+    "description": "suggest compatible alternatives.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "partial-spool-optimization",
+    "title": "Partial spool optimization",
+    "description": "prioritize nearly empty spools for suitable jobs.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "manufacturer-barcode-lookup",
+    "title": "Manufacturer barcode lookup",
+    "description": "identify products using UPC/EAN codes.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "nfc-storage-identification",
+    "title": "NFC storage identification",
+    "description": "tag shelves, drawers and containers.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "inventory-migration",
+    "title": "Inventory migration",
+    "description": "import from other filament management applications.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "bulk-inventory-auditing",
+    "title": "Bulk inventory auditing",
+    "description": "identify missing or misplaced spools.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "filament-lot-tracking",
+    "title": "Filament lot tracking",
+    "description": "record manufacturing batches.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "printable-inventory-reports",
+    "title": "Printable inventory reports",
+    "description": "export stock counts and audits.",
+    "category": "Filament management",
+    "status": "proposed"
+  },
+  {
+    "id": "esp32-dry-box-monitors",
+    "title": "ESP32 dry-box monitors",
+    "description": "dedicated wireless temperature and humidity sensors.",
+    "category": "Storage and environmental monitoring",
+    "status": "proposed"
+  },
+  {
+    "id": "filament-exposure-tracking",
+    "title": "Filament exposure tracking",
+    "description": "record time exposed to ambient air.",
+    "category": "Storage and environmental monitoring",
+    "status": "proposed"
+  },
+  {
+    "id": "drying-history",
+    "title": "Drying history",
+    "description": "record time, temperature and date per spool.",
+    "category": "Storage and environmental monitoring",
+    "status": "proposed"
+  },
+  {
+    "id": "material-specific-drying-reminders",
+    "title": "Material-specific drying reminders",
+    "description": "use humidity and exposure history.",
+    "category": "Storage and environmental monitoring",
+    "status": "proposed"
+  },
+  {
+    "id": "automated-dryer-control",
+    "title": "Automated dryer control",
+    "description": "integrate compatible dryers and smart outlets through Home Assistant.",
+    "category": "Storage and environmental monitoring",
+    "status": "proposed"
+  },
+  {
+    "id": "desiccant-monitoring",
+    "title": "Desiccant monitoring",
+    "description": "estimate replacement or regeneration intervals.",
+    "category": "Storage and environmental monitoring",
+    "status": "proposed"
+  },
+  {
+    "id": "storage-capacity-visualization",
+    "title": "Storage capacity visualization",
+    "description": "extend existing locations and humidity alerts with capacity and environmental views.",
+    "category": "Storage and environmental monitoring",
+    "status": "proposed"
+  },
+  {
+    "id": "centralized-print-queue",
+    "title": "Centralized print queue",
+    "description": "manage pending jobs across printers.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "intelligent-job-routing",
+    "title": "Intelligent job routing",
+    "description": "consider material, nozzle, build volume and availability.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "batch-production",
+    "title": "Batch production",
+    "description": "distribute copies across compatible printers.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "production-scheduling",
+    "title": "Production scheduling",
+    "description": "visualize queues and estimate completion.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "build-plate-confirmation",
+    "title": "Build plate confirmation",
+    "description": "require a clear-plate check before starting another job.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "local-model-library",
+    "title": "Local model library",
+    "description": "store STL, 3MF and G-code files.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "file-revision-management",
+    "title": "File revision management",
+    "description": "track approved production versions.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "local-browser-based-slicing",
+    "title": "Local browser-based slicing",
+    "description": "run a slicer on user-controlled infrastructure.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "work-orders",
+    "title": "Work orders",
+    "description": "associate jobs with customers, projects and orders.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "print-approval-workflows",
+    "title": "Print approval workflows",
+    "description": "require authorized approval for selected jobs.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "quality-control-records",
+    "title": "Quality control records",
+    "description": "track inspections, defects and rejected prints.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "production-traceability",
+    "title": "Production traceability",
+    "description": "associate products with lots, printers and operators.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "local-ai-failure-detection",
+    "title": "Local AI failure detection",
+    "description": "identify visible print failures without cloud inference.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "automatic-timelapse-management",
+    "title": "Automatic timelapse management",
+    "description": "organize and retain videos locally.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "e-commerce-integration",
+    "title": "E-commerce integration",
+    "description": "optionally import orders from Square, Shopify, Etsy or WooCommerce.",
+    "category": "Print farm management",
+    "status": "proposed"
+  },
+  {
+    "id": "preventive-maintenance-schedules",
+    "title": "Preventive maintenance schedules",
+    "description": "use print hours, material consumption or elapsed time.",
+    "category": "Printer maintenance",
+    "status": "proposed"
+  },
+  {
+    "id": "maintenance-history",
+    "title": "Maintenance history",
+    "description": "record repairs and service.",
+    "category": "Printer maintenance",
+    "status": "proposed"
+  },
+  {
+    "id": "consumable-tracking",
+    "title": "Consumable tracking",
+    "description": "monitor nozzle, plate and filter life.",
+    "category": "Printer maintenance",
+    "status": "proposed"
+  },
+  {
+    "id": "maintenance-lockouts",
+    "title": "Maintenance lockouts",
+    "description": "exclude printers undergoing service from job assignment.",
+    "category": "Printer maintenance",
+    "status": "proposed"
+  },
+  {
+    "id": "spare-parts-inventory",
+    "title": "Spare parts inventory",
+    "description": "track replacement parts and minimum stock.",
+    "category": "Printer maintenance",
+    "status": "proposed"
+  },
+  {
+    "id": "printer-reliability-analytics",
+    "title": "Printer reliability analytics",
+    "description": "compare downtime, failure rates and maintenance costs.",
+    "category": "Printer maintenance",
+    "status": "proposed"
+  },
+  {
+    "id": "firmware-inventory",
+    "title": "Firmware inventory",
+    "description": "track printer firmware versions.",
+    "category": "Printer maintenance",
+    "status": "proposed"
+  },
+  {
+    "id": "configuration-backups",
+    "title": "Configuration backups",
+    "description": "save supported printer configurations and calibration settings.",
+    "category": "Printer maintenance",
+    "status": "proposed"
+  },
+  {
+    "id": "electricity-cost-tracking",
+    "title": "Electricity cost tracking",
+    "description": "use measured or estimated power consumption.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "full-production-cost-accounting",
+    "title": "Full production cost accounting",
+    "description": "extend existing cost and waste analytics with labor, electricity and depreciation.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "automated-quotations",
+    "title": "Automated quotations",
+    "description": "estimate costs and selling prices.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "project-profitability",
+    "title": "Project profitability",
+    "description": "compare production costs with revenue.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "printer-utilization",
+    "title": "Printer utilization",
+    "description": "distinguish productive, idle, failed and maintenance time.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "production-forecasting",
+    "title": "Production forecasting",
+    "description": "estimate material and printer requirements.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "supplier-price-tracking",
+    "title": "Supplier price tracking",
+    "description": "compare historical purchase prices.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "departmental-chargebacks",
+    "title": "Departmental chargebacks",
+    "description": "allocate costs to business units or school departments.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "scheduled-reports",
+    "title": "Scheduled reports",
+    "description": "generate recurring inventory and production reports.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "environmental-reporting",
+    "title": "Environmental reporting",
+    "description": "track waste and estimated energy consumption.",
+    "category": "Analytics and business operations",
+    "status": "proposed"
+  },
+  {
+    "id": "multi-hub-federation",
+    "title": "Multi-Hub federation",
+    "description": "centrally manage separate installations.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "high-availability",
+    "title": "High availability",
+    "description": "investigate redundant Hubs and failover.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "site-specific-access-controls",
+    "title": "Site-specific access controls",
+    "description": "restrict access by printer, site or department.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "user-quotas",
+    "title": "User quotas",
+    "description": "limit consumption, print hours or spending.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "time-limited-guest-accounts",
+    "title": "Time-limited guest accounts",
+    "description": "support temporary operators.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "tamper-evident-audit-logs",
+    "title": "Tamper-evident audit logs",
+    "description": "extend existing audit capabilities with cryptographic verification.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "offline-update-packages",
+    "title": "Offline update packages",
+    "description": "support isolated networks.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "software-bill-of-materials",
+    "title": "Software bill of materials",
+    "description": "publish machine-readable release dependency inventories.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "automated-disaster-recovery-testing",
+    "title": "Automated disaster recovery testing",
+    "description": "verify backup restoration.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "configuration-as-code",
+    "title": "Configuration as code",
+    "description": "support repeatable version-controlled deployments.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "ansible-deployment",
+    "title": "Ansible deployment",
+    "description": "automate configuration across systems.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "opentelemetry-integration",
+    "title": "OpenTelemetry integration",
+    "description": "export operational metrics.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "prometheus-and-grafana-support",
+    "title": "Prometheus and Grafana support",
+    "description": "infrastructure monitoring and dashboards.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "security-assessment-documentation",
+    "title": "Security assessment documentation",
+    "description": "publish threat models and hardening checklists.",
+    "category": "Enterprise and infrastructure",
+    "status": "proposed"
+  },
+  {
+    "id": "docker-deployment",
+    "title": "Docker deployment",
+    "description": "investigate containerized deployment where hardware access permits.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "additional-printer-platforms",
+    "title": "Additional printer platforms",
+    "description": "investigate OctoPrint, RepRapFirmware and others.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "plugin-sdk",
+    "title": "Plugin SDK",
+    "description": "enable third-party extensions.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "webhooks",
+    "title": "Webhooks",
+    "description": "trigger external workflows from events.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "mqtt-integration",
+    "title": "MQTT integration",
+    "description": "publish selected events to user-controlled brokers.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "custom-dashboards",
+    "title": "Custom dashboards",
+    "description": "arrange Hub widgets.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "kiosk-mode",
+    "title": "Kiosk mode",
+    "description": "dedicated print-room touchscreen view.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "multilingual-interface",
+    "title": "Multilingual interface",
+    "description": "community-supported translations.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "offline-mobile-operation",
+    "title": "Offline mobile operation",
+    "description": "synchronize changes after reconnecting.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "desktop-tray-application",
+    "title": "Desktop tray application",
+    "description": "show printer status and alerts.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "local-ai-assistant",
+    "title": "Local AI assistant",
+    "description": "query inventory and printers using local language models.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  },
+  {
+    "id": "optional-ar-inventory-search",
+    "title": "Optional AR inventory search",
+    "description": "help locate physical spools using a phone camera.",
+    "category": "Integrations and user experience",
+    "status": "proposed"
+  }
+]
