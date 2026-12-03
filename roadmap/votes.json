@@ -1,0 +1,313 @@
+{
+  "updated": "2026-12-03T19:39:55.642972+00:00",
+  "features": {
+    "pre-print-inventory-validation": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/2",
+      "votes": 1
+    },
+    "filament-reservations": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/3",
+      "votes": 1
+    },
+    "color-matching": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/4",
+      "votes": 1
+    },
+    "material-substitution": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/5",
+      "votes": 1
+    },
+    "partial-spool-optimization": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/6",
+      "votes": 1
+    },
+    "manufacturer-barcode-lookup": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/7",
+      "votes": 1
+    },
+    "nfc-storage-identification": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/8",
+      "votes": 1
+    },
+    "inventory-migration": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/9",
+      "votes": 1
+    },
+    "bulk-inventory-auditing": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/10",
+      "votes": 1
+    },
+    "filament-lot-tracking": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/11",
+      "votes": 1
+    },
+    "printable-inventory-reports": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/12",
+      "votes": 1
+    },
+    "esp32-dry-box-monitors": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/13",
+      "votes": 1
+    },
+    "filament-exposure-tracking": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/14",
+      "votes": 1
+    },
+    "drying-history": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/15",
+      "votes": 1
+    },
+    "material-specific-drying-reminders": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/16",
+      "votes": 1
+    },
+    "automated-dryer-control": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/17",
+      "votes": 1
+    },
+    "desiccant-monitoring": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/18",
+      "votes": 1
+    },
+    "storage-capacity-visualization": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/19",
+      "votes": 1
+    },
+    "centralized-print-queue": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/20",
+      "votes": 1
+    },
+    "intelligent-job-routing": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/21",
+      "votes": 1
+    },
+    "batch-production": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/22",
+      "votes": 1
+    },
+    "production-scheduling": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/23",
+      "votes": 1
+    },
+    "build-plate-confirmation": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/24",
+      "votes": 1
+    },
+    "local-model-library": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/25",
+      "votes": 1
+    },
+    "file-revision-management": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/26",
+      "votes": 1
+    },
+    "local-browser-based-slicing": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/27",
+      "votes": 1
+    },
+    "work-orders": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/28",
+      "votes": 1
+    },
+    "print-approval-workflows": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/29",
+      "votes": 1
+    },
+    "quality-control-records": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/30",
+      "votes": 1
+    },
+    "production-traceability": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/31",
+      "votes": 1
+    },
+    "local-ai-failure-detection": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/32",
+      "votes": 1
+    },
+    "automatic-timelapse-management": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/33",
+      "votes": 1
+    },
+    "e-commerce-integration": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/34",
+      "votes": 1
+    },
+    "preventive-maintenance-schedules": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/35",
+      "votes": 1
+    },
+    "maintenance-history": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/36",
+      "votes": 1
+    },
+    "consumable-tracking": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/37",
+      "votes": 1
+    },
+    "maintenance-lockouts": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/38",
+      "votes": 1
+    },
+    "spare-parts-inventory": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/39",
+      "votes": 1
+    },
+    "printer-reliability-analytics": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/40",
+      "votes": 1
+    },
+    "firmware-inventory": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/41",
+      "votes": 1
+    },
+    "configuration-backups": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/42",
+      "votes": 1
+    },
+    "electricity-cost-tracking": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/43",
+      "votes": 1
+    },
+    "full-production-cost-accounting": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/44",
+      "votes": 1
+    },
+    "automated-quotations": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/45",
+      "votes": 1
+    },
+    "project-profitability": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/46",
+      "votes": 1
+    },
+    "printer-utilization": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/47",
+      "votes": 1
+    },
+    "production-forecasting": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/48",
+      "votes": 1
+    },
+    "supplier-price-tracking": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/49",
+      "votes": 1
+    },
+    "departmental-chargebacks": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/50",
+      "votes": 1
+    },
+    "scheduled-reports": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/51",
+      "votes": 1
+    },
+    "environmental-reporting": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/52",
+      "votes": 1
+    },
+    "multi-hub-federation": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/53",
+      "votes": 1
+    },
+    "high-availability": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/54",
+      "votes": 1
+    },
+    "site-specific-access-controls": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/55",
+      "votes": 1
+    },
+    "user-quotas": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/56",
+      "votes": 1
+    },
+    "time-limited-guest-accounts": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/57",
+      "votes": 1
+    },
+    "tamper-evident-audit-logs": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/58",
+      "votes": 1
+    },
+    "offline-update-packages": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/59",
+      "votes": 1
+    },
+    "software-bill-of-materials": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/60",
+      "votes": 1
+    },
+    "automated-disaster-recovery-testing": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/61",
+      "votes": 1
+    },
+    "configuration-as-code": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/62",
+      "votes": 1
+    },
+    "ansible-deployment": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/63",
+      "votes": 1
+    },
+    "opentelemetry-integration": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/64",
+      "votes": 1
+    },
+    "prometheus-and-grafana-support": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/65",
+      "votes": 1
+    },
+    "security-assessment-documentation": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/66",
+      "votes": 1
+    },
+    "docker-deployment": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/67",
+      "votes": 1
+    },
+    "additional-printer-platforms": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/68",
+      "votes": 1
+    },
+    "plugin-sdk": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/69",
+      "votes": 1
+    },
+    "webhooks": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/70",
+      "votes": 1
+    },
+    "mqtt-integration": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/71",
+      "votes": 1
+    },
+    "custom-dashboards": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/72",
+      "votes": 1
+    },
+    "kiosk-mode": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/73",
+      "votes": 1
+    },
+    "multilingual-interface": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/74",
+      "votes": 1
+    },
+    "offline-mobile-operation": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/75",
+      "votes": 1
+    },
+    "desktop-tray-application": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/76",
+      "votes": 1
+    },
+    "local-ai-assistant": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/77",
+      "votes": 1
+    },
+    "optional-ar-inventory-search": {
+      "url": "https://github.com/thompsonfabco/Spoolwarden/discussions/78",
+      "votes": 1
+    }
+  }
+}
