@@ -1,0 +1,21 @@
+name: Website browser checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out reviewed commit
+        env:
+          REVIEW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git clone --depth 1 --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" checkout
+          git -C checkout fetch --depth 1 origin "$REVIEW_SHA"
+          git -C checkout checkout --detach FETCH_HEAD
+      - name: Test website in headless Chrome
+        working-directory: checkout
+        run: python3 tools/test-website.py
