@@ -37,8 +37,12 @@ def wait(predicate, description, timeout=12):
 def request(base, path, payload=None):
     data = None if payload is None else json.dumps(payload).encode()
     req = urllib.request.Request(base + path, data=data, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        return json.load(response)["value"]
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            return json.load(response)["value"]
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode(errors="replace")
+        raise RuntimeError(f"WebDriver {path}: {detail}") from exc
 
 
 def test(base, origin):
@@ -65,6 +69,7 @@ def test(base, origin):
         call("/url", {"url": origin + path})
 
     def click(selector):
+        js("document.querySelector(arguments[0]).scrollIntoView({block: 'center', behavior: 'instant'})", selector)
         element = call("/element", {"using": "css selector", "value": selector})
         call("/element/" + element["element-6066-11e4-a52e-4f735466cecf"] + "/click", {})
 
