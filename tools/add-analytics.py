@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Insert or update the Google Analytics 4 tag on every page of the site.
+"""Insert or update the Google Tag Manager container tag on every page of the site.
 
-Run from the repository root after changing MEASUREMENT_ID, or after adding
+GA4 itself is configured inside the GTM container, not here.
+
+Run from the repository root after changing CONTAINER_ID, or after adding
 new pages:  python3 tools/add-analytics.py
 The tag sits between the ga4 marker comments, so running it again replaces
 the existing tag instead of adding a second one.
@@ -9,13 +11,13 @@ the existing tag instead of adding a second one.
 import pathlib
 import re
 
-MEASUREMENT_ID = "G-XXXXXXXXXX"
+CONTAINER_ID = "GTM-5G3789ZP"
 
 START, END = "<!-- ga4 -->", "<!-- /ga4 -->"
 TAG = (
-    f'{START}<script async src="https://www.googletagmanager.com/gtag/js?id={MEASUREMENT_ID}"></script>'
+    f'{START}<script async src="https://www.googletagmanager.com/gtm.js?id={CONTAINER_ID}"></script>'
     "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-    f"gtag('js',new Date());gtag('config','{MEASUREMENT_ID}');</script>{END}"
+    f"gtag('js',new Date());</script>{END}"
 )
 EXISTING = re.compile(re.escape(START) + ".*?" + re.escape(END), re.S)
 CHARSET = re.compile(r'<meta charset="utf-8"\s*/?>', re.I)
