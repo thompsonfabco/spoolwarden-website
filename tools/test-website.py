@@ -16,8 +16,8 @@ import time
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "https://github.com/thompsonfabco/Spoolwarden/blob/v0.8.0/"
-RAW = "https://raw.githubusercontent.com/thompsonfabco/Spoolwarden/v0.8.0/"
+RELEASE = "https://github.com/thompsonfabco/Spoolwarden/blob/v0.8.2/"
+RAW = "https://raw.githubusercontent.com/thompsonfabco/Spoolwarden/v0.8.2/"
 FIXTURE = """<h1>Migration fixture</h1><p><a id="listed" href="compatible-inventory-api.md#what-is-served">API</a>
 <a id="unlisted" href="architecture/EXTENSIBILITY_FRAMEWORKS.md#guided-inventory-migration">Reference</a>
 <a id="unsafe" href="javascript:alert(1)">Unsafe</a></p>
@@ -91,7 +91,7 @@ def test(base, origin):
               return location.search.includes('failure=1')?new Response('',{status:503}):
                 new Response(""" + json.dumps(FIXTURE) + """);
             }
-            if(url.endsWith('/releases/latest'))return new Response('{"tag_name":"v0.8.0"}');
+            if(url.endsWith('/releases/latest'))return new Response('{"tag_name":"v0.8.2"}');
             return actualFetch(input,init);
           };
         """})
