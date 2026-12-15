@@ -92,6 +92,11 @@ def test(base, origin):
                 new Response(""" + json.dumps(FIXTURE) + """);
             }
             if(url.endsWith('/releases/latest'))return new Response('{"tag_name":"v0.8.2"}');
+            if(url.includes('/repos/thompsonfabco/Spoolwarden/releases?'))return new Response(JSON.stringify([
+              {tag_name:'v0.8.2',name:'Spoolwarden 0.8.2',published_at:'2026-12-10T12:00:00Z',html_url:'https://github.com/thompsonfabco/Spoolwarden/releases/tag/v0.8.2',
+               body:'## Fixes\\n- **Inventory** import <b>keeps</b> IDs\\n- See [notes](https://example.com/x)'},
+              {tag_name:'v0.8.3-rc1',name:'',prerelease:true,published_at:'2026-12-12T12:00:00Z',html_url:'javascript:alert(1)',body:''},
+              {tag_name:'v0.9.0',draft:true,name:'Draft',body:'secret'}]));
             return actualFetch(input,init);
           };
         """})
@@ -103,7 +108,7 @@ def test(base, origin):
         assert "INVENTORY" in contents("[data-home-lifecycle] svg")
         assert "releases/latest/download/get.sh" in contents("#command")
         assert "--migrate" not in contents("#command")
-        assert "0.7.2 screenshot" in contents(".hero")
+        assert "Hub overview · 0.8.2" in contents(".hero")
         click("#copy")
         wait(lambda: contents("#copy") == "Copied", "Copy command did not succeed")
         copied = call("/execute/async", {"script": "navigator.clipboard.readText().then(arguments[arguments.length-1])", "args": []})
@@ -174,13 +179,28 @@ def test(base, origin):
         wait(lambda: js("return document.querySelector('#viewer').contentDocument?.documentElement.dataset.theme===document.documentElement.dataset.theme"), "Iframe theme did not synchronize")
         print("Diagrams: legacy deep link, search, linked navigation and theme passed", flush=True)
 
+        visit("/changelog/")
+        wait(lambda: "most recent releases" in contents("#release-status"), "Changelog did not render releases")
+        assert js("return document.querySelectorAll('#releases article').length") == 2
+        assert "Draft" not in contents("#releases")
+        assert js("return document.querySelector('#releases b')") is None, "release notes HTML was not escaped"
+        assert js("return document.querySelector('#releases strong').textContent") == "Inventory"
+        assert js("return [...document.querySelectorAll('#releases a')].every(a=>a.href.startsWith('https://'))")
+        assert js("return document.querySelector('link[type=\"application/atom+xml\"]').href").endswith("/releases.atom")
+        print("Changelog: releases, drafts hidden, escaping and feed link passed (fixtures)", flush=True)
+
+        visit("/faq/")
+        faq = js("return JSON.parse([...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s=>s.textContent).find(t=>t.includes('FAQPage')))")
+        assert len(faq["mainEntity"]) == js("return document.querySelectorAll('main details').length")
+        print("FAQ: FAQPage data matches the visible questions", flush=True)
+
         cdp("Emulation.setDeviceMetricsOverride", {"width":390,"height":844,"deviceScaleFactor":1,"mobile":True})
-        for path in ["/", "/demo/", "/docs.html", "/spoolman-integration/"]:
+        for path in ["/", "/demo/", "/docs.html", "/spoolman-integration/", "/faq/", "/compatibility/", "/compare/spoolman/", "/changelog/"]:
             visit(path)
             wait(lambda: js("return document.readyState==='complete'"), "Mobile page did not finish loading: "+path)
             width = js("return [document.documentElement.scrollWidth,document.documentElement.clientWidth]")
             assert width[0] <= width[1] + 1, (path, width)
-        print("Mobile: four changed user-facing routes fit 390px viewport", flush=True)
+        print("Mobile: changed user-facing routes fit 390px viewport", flush=True)
     finally:
         req = urllib.request.Request(base + prefix, method="DELETE")
         with urllib.request.urlopen(req, timeout=10):

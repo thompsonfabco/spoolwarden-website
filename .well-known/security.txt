@@ -1,0 +1,7 @@
+# Security contact for Spoolwarden and thompsonfabco.com
+# Please report vulnerabilities privately, not in public issues.
+Contact: https://github.com/thompsonfabco/Spoolwarden/security/advisories/new
+Expires: 2027-12-15T00:00:00Z
+Preferred-Languages: en
+Canonical: https://thompsonfabco.com/.well-known/security.txt
+Policy: https://thompsonfabco.com/security/
