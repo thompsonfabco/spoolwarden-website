@@ -20,7 +20,9 @@ const path=new URLSearchParams(location.search).get('doc');
 const selected=guidePaths.get(path);
 const root='https://github.com/thompsonfabco/Spoolwarden';
 const raw='https://raw.githubusercontent.com/thompsonfabco/Spoolwarden/v0.8.2/';
-const blob=root+'/blob/v0.8.2/';
+// Full URLs only: crawlers read path-like strings such as '/blob/…' as links on this site.
+const blob='https://github.com/thompsonfabco/Spoolwarden/blob/v0.8.2/';
+const tree='https://github.com/thompsonfabco/Spoolwarden/tree/v0.8.2/';
 const content=document.getElementById('content');
 function scrollToGuideAnchor(){
   if(!location.hash)return;
@@ -40,7 +42,7 @@ function guideLink(value,attr){
       let decoded;
       try{decoded=decodeURIComponent(file)}catch{return null}
       if(guidePaths.has(decoded))return '?doc='+encodeURIComponent(decoded)+url.hash;
-      return (file.endsWith('/')?root+'/tree/v0.8.2/':blob)+file+url.search+url.hash;
+      return (file.endsWith('/')?tree:blob)+file+url.search+url.hash;
     }
   }
   return url.href;
