@@ -68,7 +68,7 @@ def main():
         # a page changed alone: its words, then its state
         page = site / "compatibility" / "index.html"
         before = page.read_bytes()
-        for old, new in ((b">Not working<", b">Supported<"), (b'data-state="experimental"', b'data-state="released"')):
+        for old, new in ((b"tag no\">Not working<", b"tag ok\">Supported<"), (b'data-state="experimental"', b'data-state="released"')):
             assert old in before
             page.write_bytes(before.replace(old, new, 1))
             assert named(claims.check(site, hub)[0], "compatibility/index.html") == {"compatibility/index.html"}
@@ -91,6 +91,39 @@ def main():
         assert any("differs from its source" in line for line in claims.check(site, hub)[0])
         copied.write_text(kept, encoding="utf-8")
 
+        # a copy of a commit that is not there: with the Hub at hand, and as GitHub answers
+        forged = json.loads(kept)
+        forged.update(commit="0" * 40, preview=False)
+        copied.write_text(json.dumps(forged), encoding="utf-8")
+        assert any("is not in" in line for line in claims.check(site, hub)[0])
+        real_open = claims.urllib.request.urlopen
+        for error, red in ((claims.urllib.error.HTTPError("", 404, "", None, None), True),
+                           (claims.urllib.error.URLError("offline"), False)):
+            def refuse(*_args, error=error, **_kwargs):
+                raise error
+            claims.urllib.request.urlopen = refuse
+            wrong, skipped = claims.check(site, None)
+            assert bool(wrong) == red and bool(skipped) != red, (wrong, skipped)
+        claims.urllib.request.urlopen = real_open
+        copied.write_text(kept, encoding="utf-8")
+
+        # a diagram and a script are read like a page
+        for name, extra in (("diagrams/01-spoolman.html", b"<p>Try the sample data.</p>"),
+                            ("demo/demo.js", b"\n// Interface languages: German\n")):
+            path = site / name
+            was = path.read_bytes()
+            path.write_bytes(was + extra)
+            assert named(claims.check(site, hub)[0], "without its mark") == {name}
+            path.write_bytes(was)
+
+        # another release number where the page has no such history, even one that stands in the history elsewhere
+        page = site / "index.html"
+        before = page.read_bytes()
+        for new_text in (b"<p>New in Spoolwarden 0.9.0</p>", b"<p>Spoolwarden 0.8.0 with made-up data</p>"):
+            page.write_bytes(before.replace(b"</body>", new_text + b"</body>"))
+            assert any("index.html: names release" in line for line in claims.check(site, hub)[0]), new_text
+        page.write_bytes(before)
+
         # the release number changed at its one place only
         conf = site / "content" / "release.json"
         kept = conf.read_text(encoding="utf-8")
@@ -108,10 +141,14 @@ def main():
         new = copy.deepcopy(old)
         old["until"] = "0.8.2"
         new.update({"from": "0.9.0", "state": "released", "wording": ["Invented for the rehearsal: sample data can be switched on."]})
-        for r in coming["claims"]:
-            if r is not old:
+        for r in list(coming["claims"]):
+            if r is old:
+                continue
+            if r["until"] == "0.8.2":  # it ends with this release; an invented successor says the same
+                coming["claims"].append(dict(r, **{"from": "0.9.0", "until": "", "checked_for": "0.9.0"}))
+            else:
                 r["checked_for"] = "0.9.0"
-        new["checked_for"] = "0.9.0"
+        new["checked_for"], new["until"] = "0.9.0", ""
         coming["claims"].append(new)
         commit = hub_with(hub, coming)
         claims.set_release(site, "0.9.0")

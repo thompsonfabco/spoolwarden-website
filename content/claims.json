@@ -1,9 +1,9 @@
 {
   "made_by": "tools/claims.py copy; do not edit",
   "release": "0.8.2",
-  "commit": "d674c1bbafd4c41a8a2b161643666d6abb9018d3",
+  "commit": "493b142b44a6edaf5c38a350f58eaf2032be7e88",
   "preview": true,
-  "checksum": "48a81bb27370e06965263ec8d27663c94147383d932a86a527026dd35dcc3de4",
+  "checksum": "a8e05e68ec95c752ffa6353e7f1d3b4c63a3e7f18a101528cacf49c3bd6142c8",
   "claims": [
     {
       "id": "sample-data",
@@ -53,7 +53,7 @@
       "platforms": [
         "Hub"
       ],
-      "scope": "Local PrusaLink link to a Prusa CORE One L: discovery, progress, pause, resume and stop.",
+      "scope": "Local PrusaLink connection to a Prusa CORE One L: discovery, progress, pause, resume and stop.",
       "proof": [
         {
           "file": "server/spoolwarden/bridge/prusalink.py"
@@ -71,7 +71,7 @@
       "limit": "Other Prusa models are not claimed.",
       "wording": [
         "Prusa CORE One L support is experimental and not confirmed on a printer.",
-        "Prusa CORE One L Experimental Experimental local PrusaLink link, not confirmed on a printer. Other Prusa models are not claimed."
+        "Prusa CORE One L Experimental Experimental local PrusaLink connection, not confirmed on a printer. Other Prusa models are not claimed."
       ],
       "places": [
         {
@@ -100,31 +100,37 @@
     {
       "id": "hub-webhooks",
       "from": "0.8.2",
-      "until": "",
+      "until": "0.8.2",
       "checked_for": "0.8.2",
       "state": "limited",
-      "sentence": "The Hub sends webhooks for four events: Hub started, Hub updated, backup finished and backup failed.",
+      "sentence": "The Hub's own webhooks send three events: Hub updated, backup finished and backup failed.",
       "platforms": [
         "Hub"
       ],
-      "scope": "Webhooks an administrator subscribes to on the Hub.",
+      "scope": "The Hub's own webhooks, which an administrator subscribes to. Not Print Management and not the audit export of Enterprise.",
       "proof": [
         {
-          "file": "server/spoolwarden/webhooks.py",
-          "has": "KINDS = (\"hub.started\", \"hub.updated\", \"backup.finished\", \"backup.failed\")"
+          "file": "server/spoolwarden/updates.py",
+          "has": "event_sink.emit_stored(\"hub.updated\""
         },
         {
-          "file": "server/spoolwarden/setup_console/webhooks_tab.py"
+          "file": "server/spoolwarden/backup/archive.py",
+          "has": "_emit_event(\"backup.finished\""
         },
         {
-          "file": "server/tests/test_webhook_subscriptions.py"
+          "file": "server/spoolwarden/backup/archive.py",
+          "has": "_emit_event(\"backup.failed\""
+        },
+        {
+          "file": "install/systemd/filament-kit.service",
+          "has": "IPAddressDeny=any"
         }
       ],
-      "result": "In the code with a page on the Hub.",
-      "test_result": "the named tests passed at v0.8.2 on Linux, 2026-12-27",
-      "limit": "No events about spools or prints.",
+      "result": "Each of the three is raised in the code and arrived on an installed 0.8.2 Hub; nothing raises 'Hub started'.",
+      "test_result": "driven on an installed 0.8.2 Hub, 2026-12-27",
+      "limit": "Addresses on the private network only: the service blocks public ones. 'Hub started' can be chosen but is never sent.",
       "wording": [
-        "Hub webhooks Limited Four events only: Hub started, Hub updated, backup finished and backup failed."
+        "Hub webhooks Limited The Hub's own webhooks send three events only: Hub updated, backup finished and backup failed. They reach addresses on your private network only."
       ],
       "places": [
         {
@@ -173,10 +179,10 @@
     {
       "id": "languages",
       "from": "0.8.2",
-      "until": "",
+      "until": "0.8.2",
       "checked_for": "0.8.2",
       "state": "limited",
-      "sentence": "The Hub and web app come in English, German and Russian (German and Russian are machine-translated); the Android app is English only.",
+      "sentence": "The Hub, the web app and the Android app are English only.",
       "platforms": [
         "Hub",
         "web app",
@@ -185,15 +191,8 @@
       "scope": "Interface texts.",
       "proof": [
         {
-          "file": "strings/languages.xml",
-          "has": "code=\"de\" name=\"German\" native=\"Deutsch\" file=\"de.json\" reviewed=\"false\""
-        },
-        {
-          "file": "strings/languages.xml",
-          "has": "code=\"ru\""
-        },
-        {
-          "file": "server/tests/test_languages.py"
+          "file": "tools/make_release.sh",
+          "lacks": "strings/languages.xml"
         },
         {
           "file": "android/app/src/main/res/xml/locales_config.xml",
@@ -201,11 +200,12 @@
           "lacks": "\"de\""
         }
       ],
-      "result": "Language packs for the Hub and web app; one language in the Android app.",
-      "test_result": "the named tests passed at v0.8.2 on Linux, 2026-12-27",
-      "limit": "No person has reviewed German or Russian.",
+      "result": "The packing step puts no language pack into the package; an installed 0.8.2 Hub offers none.",
+      "test_result": "checked on an installed 0.8.2 Hub, 2026-12-27",
+      "limit": "No German or Russian in this release.",
       "wording": [
-        "Interface languages English, German and Russian for the Hub and web app (German and Russian are machine-translated); the Android app is English only Many community translations"
+        "Interface languages English only Many community translations",
+        "You want to pick your own database server, or need Prometheus metrics or a translated interface today."
       ],
       "places": [
         {

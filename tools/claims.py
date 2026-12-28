@@ -19,18 +19,19 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent  # the site
 SOURCE = "docs/claims.json"  # the list in the Hub repository
 RAW = "https://raw.githubusercontent.com/thompsonfabco/Spoolwarden/"  # where a published commit is read
-EXCEPT_PAGES = ("diagrams/", "tools/")  # copies of the Hub's diagrams and our own tools: not checked for claims
+EXCEPT_PAGES = ("tools/",)  # our own tools: not part of what a visitor reads
 # The roadmap page names three facts, but builds its vote ids from the visible titles: correcting one loses votes.
 ROADMAP = "roadmap/index.html"  # the one page left out by name until its ids are fixed
 FACTS = {  # how a page names each claimed fact
     "sample-data": r"sample data",
     "prusa": r"\bprusa\b(?!slicer)",
-    "hub-webhooks": r"\bhub\b[^.]{0,40}webhook|webhooks?\b(?![^.]{0,40}print management)",
+    "hub-webhooks": r"\bhub\b[^.]{0,40}webhook|(?<!syslog / )webhooks?\b(?![^.]{0,40}print management)",  # the diagram's SIEM line is Enterprise
     "print-management-webhooks": r"print management[^.]{0,40}webhook",
     "languages": r"interface languages?|translat(ed|ions?) |russian|german\b",
     "slicer-sync-platforms": r"(windows|linux|mac ?os)\b[^.]{0,70}(slicer sync|companion)|"
@@ -101,7 +102,9 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.json:
             self.free.append(data)  # search engines read it: it is checked like page text
-        elif not self.skip:
+        elif self.skip:
+            self.free.append(data)  # a script can write words onto the page
+        else:
             (self.open[4] if self.open else self.run).append(data)
 
 
@@ -112,7 +115,7 @@ def version(text):
 def pages(root):
     for path in sorted(root.rglob("*")):
         name = path.relative_to(root).as_posix()
-        if path.suffix in (".html", ".svg") and not name.startswith(EXCEPT_PAGES) and not name.startswith("."):
+        if path.suffix in (".html", ".svg", ".js") and not name.startswith(EXCEPT_PAGES) and not name.startswith("."):
             yield name, path.read_text(encoding="utf-8")
 
 
@@ -151,14 +154,20 @@ def make_copy(hub, commit, release, preview=False):
 
 
 def source_rows(copy, hub):
-    """The rows the copy's commit holds, or None when the commit cannot be read."""
+    """The rows the copy's commit holds, or None when nobody can say; ValueError when the commit is not there."""
     if hub:
         found = git(hub, "show", f"{copy['commit']}:{SOURCE}")
-        data = found.stdout if not found.returncode else None
+        if found.returncode:
+            raise ValueError(f"commit {copy['commit'][:9]} is not in {hub}")
+        data = found.stdout
     else:
         try:
             with urllib.request.urlopen(f"{RAW}{copy['commit']}/{SOURCE}", timeout=10) as answer:
                 data = answer.read().decode()
+        except urllib.error.HTTPError as err:
+            if err.code == 404 and not copy["preview"]:  # a preview's commit is not published yet; CI refuses previews
+                raise ValueError(f"commit {copy['commit'][:9]} is not published") from err
+            data = None
         except OSError:
             data = None
     return None if data is None else rows_for(json.loads(data), copy["release"])
@@ -190,9 +199,12 @@ def check_pages(root, rows):
     by_id = {r["id"]: r for r in rows}
     for name, text in pages(root):
         page = Page()
-        page.feed(text)
-        page.close()
-        page.flush()
+        if name.endswith(".js"):
+            page.free = [text]
+        else:
+            page.feed(text)
+            page.close()
+            page.flush()
         for claim, state, words in page.marks:
             row = by_id.get(claim)
             if row is None:
@@ -221,12 +233,26 @@ def check_pages(root, rows):
     return wrong
 
 
+def numbered(name):
+    """Whether the release number is looked for in this file (drawings hold numbers that look like one)."""
+    return name.endswith((".html", ".js")) and not name.startswith("changelog/")
+
+
 def check_release(root, release, history):
+    """`history` holds, for each page, the exact phrases that may name another release."""
     wrong = []
     for name, text in pages(root):
-        if not name.endswith(".html") or name.startswith("changelog/"):
+        if not numbered(name):
             continue
-        for number in sorted(set(VERSION.findall(text)) - {release} - set(history)):
+        told = bytearray(len(text))  # 1 where the text is one of the page's history phrases; phrases may overlap
+        for phrase in history.get(name, []):
+            found = [m.start() for m in re.finditer("(?=" + re.escape(phrase) + ")", text)]
+            if not found:
+                wrong.append(f"content/release.json: {name} no longer says {phrase!r}")
+            for start in found:
+                told[start:start + len(phrase)] = b"\1" * len(phrase)
+        text = "".join(" " if old else char for char, old in zip(text, told))
+        for number in sorted(set(VERSION.findall(text)) - {release}):
             wrong.append(f"{name}: names release {number}; the site is for {release}")
         for number in sorted(set(TAG_LINK.findall(text)) - {release}):
             wrong.append(f"{name}: links into v{number}; the site is for {release}")
@@ -253,7 +279,7 @@ def set_release(root, new):
     old = re.compile(r"(?<![\d.])" + re.escape(conf["release"]) + r"(?![\d.]*\d)")
     changed = []
     for name, text in pages(root):
-        if name.endswith(".html") and not name.startswith("changelog/") and old.search(text):
+        if numbered(name) and old.search(text):
             (root / name).write_bytes(old.sub(new, text).encode())
             changed.append(name)
     conf["release"] = new

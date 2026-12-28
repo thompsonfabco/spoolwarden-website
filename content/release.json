@@ -1,4 +1,68 @@
 {
   "release": "0.8.2",
-  "history": ["0.7.0", "0.7.2", "0.7.7", "0.8.0", "0.9.0"]
+  "history": {
+    "compare/spoolman/index.html": [
+      "Spoolwarden. Spoolwarden 0.8.0 and later no"
+    ],
+    "demo/index.html": [
+      "built-in inventory (0.8.0). Recognition,"
+    ],
+    "diagrams/13-updates.html": [
+      "an explicit, version-pinned 0.8.0 migration from 0.",
+      "pinned 0.8.0 migration from 0.7.7",
+      "requires reinstalling 0.7.7 and restoring the"
+    ],
+    "docs.html": [
+      "Update from Spoolman (0.8.0)",
+      "?doc=release-notes%2Fv0.7.2.md",
+      "Release 0.7.2 (historical)"
+    ],
+    "faq/index.html": [
+      "No. Since 0.8.0, Spoolwarden has"
+    ],
+    "features/backups-updates.html": [
+      "be migrated manually from 0.7.7",
+      "Full 0.8.0 guide ↗"
+    ],
+    "features/filament-inventory.html": [
+      "Spoolwarden 0.8.0 keeps its own",
+      "Spoolman-backed Hub from 0.7.7 using the manual",
+      "from 0.7.7 using the manual 0.8.0 migration. Spool,",
+      "address or database file in 0.8.0",
+      "scheduled to be removed in 0.9.0."
+    ],
+    "guides/spoolman-automatic-filament-tracking.html": [
+      "From 0.8.0, register each"
+    ],
+    "index.html": [
+      "was introduced in v0.7.0",
+      "passkeys arrived in v0.7.2.",
+      "Spoolman-backed Hub to 0.8.0. Turn off",
+      "automatic updates, get to 0.7.7, and rehearse on",
+      "Full 0.8.0 migration guide ↗"
+    ],
+    "local-ai/index.html": [
+      "moved into Spoolwarden in 0.8.0"
+    ],
+    "roadmap/index.html": [
+      "filament inventory (0.8.0)"
+    ],
+    "security/index.html": [
+      "ordinary recovery. The 0.8.0 migration is not"
+    ],
+    "spoolman-integration/index.html": [
+      "Spoolwarden 0.8.0 has built-in",
+      "What changed in 0.8.0?",
+      ". If the Hub is older than 0.7.7, get it to 0.7.7",
+      "older than 0.7.7, get it to 0.7.7 using the version",
+      "update command to reach 0.7.7.",
+      "restored on a disposable 0.7.7 system isolated",
+      "olwarden/releases/download/v0.8.0/get.sh | sudo",
+      "| sudo bash -s -- --version 0.8.0 --migrate",
+      "tools are available in 0.8.0 and are scheduled",
+      "scheduled for removal in 0.9.0. See the",
+      "o/Spoolwarden/releases/tag/v0.8.0",
+      "the move. Reinstalling 0.7.7 leaves the built-"
+    ]
+  }
 }
