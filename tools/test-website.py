@@ -5,6 +5,7 @@ External GitHub responses are fixtures: this tests the viewer, not GitHub availa
 """
 import functools
 import http.server
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -16,8 +17,9 @@ import time
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "https://github.com/thompsonfabco/Spoolwarden/blob/v0.8.2/"
-RAW = "https://raw.githubusercontent.com/thompsonfabco/Spoolwarden/v0.8.2/"
+VERSION = json.loads((ROOT / "content" / "release.json").read_text(encoding="utf-8"))["release"]  # the one release number
+RELEASE = f"https://github.com/thompsonfabco/Spoolwarden/blob/v{VERSION}/"
+RAW = f"https://raw.githubusercontent.com/thompsonfabco/Spoolwarden/v{VERSION}/"
 FIXTURE = """<h1>Migration fixture</h1><p><a id="listed" href="compatible-inventory-api.md#what-is-served">API</a>
 <a id="unlisted" href="architecture/EXTENSIBILITY_FRAMEWORKS.md#guided-inventory-migration">Reference</a>
 <a id="unsafe" href="javascript:alert(1)">Unsafe</a></p>
@@ -91,7 +93,7 @@ def test(base, origin):
               return location.search.includes('failure=1')?new Response('',{status:503}):
                 new Response(""" + json.dumps(FIXTURE) + """);
             }
-            if(url.endsWith('/releases/latest'))return new Response('{"tag_name":"v0.8.2"}');
+            if(url.endsWith('/releases/latest'))return new Response(""" + json.dumps(json.dumps({"tag_name": "v" + VERSION})) + """);
             if(url.includes('/repos/thompsonfabco/Spoolwarden/releases?'))return new Response(JSON.stringify([
               {tag_name:'v0.8.2',name:'Spoolwarden 0.8.2',published_at:'2026-12-10T12:00:00Z',html_url:'https://github.com/thompsonfabco/Spoolwarden/releases/tag/v0.8.2',
                body:'## Fixes\\n- **Inventory** import <b>keeps</b> IDs\\n- See [notes](https://example.com/x)'},
@@ -108,7 +110,7 @@ def test(base, origin):
         assert "INVENTORY" in contents("[data-home-lifecycle] svg")
         assert "releases/latest/download/get.sh" in contents("#command")
         assert "--migrate" not in contents("#command")
-        assert "Hub overview · 0.8.2" in contents(".hero")
+        assert "Hub overview · " + VERSION in contents(".hero")
         click("#copy")
         wait(lambda: contents("#copy") == "Copied", "Copy command did not succeed")
         copied = call("/execute/async", {"script": "navigator.clipboard.readText().then(arguments[arguments.length-1])", "args": []})
@@ -207,7 +209,23 @@ def test(base, origin):
             pass
 
 
+def check_claims():
+    """The claim list, the marks on the pages and the release number, before any browser is started."""
+    for name in ("claims", "test-claims"):
+        spec = importlib.util.spec_from_file_location(name.replace("-", "_"), ROOT / "tools" / (name + ".py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        if name == "claims":
+            wrong, skipped = module.check(ROOT, os.environ.get("SPOOLWARDEN_HUB"))
+            print("".join(f"SKIPPED {line}\n" for line in skipped), end="", flush=True)
+            assert not wrong, "\n".join(wrong)
+            print("Claims: pages, copy, release number and name passed", flush=True)
+        else:
+            module.main()
+
+
 def main():
+    check_claims()
     driver = shutil.which("chromedriver")
     if not driver and os.environ.get("CHROMEWEBDRIVER"):
         candidate = Path(os.environ["CHROMEWEBDRIVER"]) / "chromedriver"
