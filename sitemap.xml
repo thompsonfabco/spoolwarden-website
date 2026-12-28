@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://thompsonfabco.com/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/docs.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thompsonfabco.com/automation/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/bambu-lab/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/changelog/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/compatibility/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/demo/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/demo/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/00-core-hub.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/01-spoolman.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/02-ai-intake.html</loc><lastmod>2026-12-15</lastmod></url>
@@ -24,20 +24,20 @@
   <url><loc>https://thompsonfabco.com/diagrams/14-enterprise.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thompsonfabco.com/enterprise/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/faq/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/faq/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/features/backups-updates.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/features/filament-inventory.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/features/filament-inventory.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/features/label-recognition.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/features/nfc-spool-identification.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/features/printer-dashboard.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/features/nfc-spool-identification.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://thompsonfabco.com/features/printer-dashboard.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/features/slicer-presets.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/guides/bambu-lab-filament-inventory.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/guides/diy-filament-weigh-station.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/guides/filament-inventory-tracking.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/guides/nfc-filament-spool-tracking.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/guides/self-hosted-filament-management.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/guides/spoolman-automatic-filament-tracking.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/hardware/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/guides/bambu-lab-filament-inventory.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://thompsonfabco.com/guides/diy-filament-weigh-station.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://thompsonfabco.com/guides/filament-inventory-tracking.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://thompsonfabco.com/guides/nfc-filament-spool-tracking.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://thompsonfabco.com/guides/self-hosted-filament-management.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://thompsonfabco.com/guides/spoolman-automatic-filament-tracking.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://thompsonfabco.com/hardware/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/home-assistant/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/klipper/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/local-ai/</loc><lastmod>2026-12-27</lastmod></url>

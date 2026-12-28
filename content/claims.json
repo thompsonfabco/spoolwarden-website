@@ -1,9 +1,9 @@
 {
   "made_by": "tools/claims.py copy; do not edit",
   "release": "0.8.2",
-  "commit": "e40f0dfe4e7936cedbc3937fb8730ae1c5fd8e51",
+  "commit": "b26aa83631066350897c7d86769b11ac8f176290",
   "preview": false,
-  "checksum": "a8e05e68ec95c752ffa6353e7f1d3b4c63a3e7f18a101528cacf49c3bd6142c8",
+  "checksum": "e94ab314d30c0570aebec0ac0b065cec7089139b8523a8e7b885f7e8b645e0c8",
   "claims": [
     {
       "id": "sample-data",
@@ -354,6 +354,57 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "id": "boards",
+      "from": "0.8.2",
+      "until": "",
+      "checked_for": "0.8.2",
+      "state": "built-not-qualified",
+      "sentence": "Board sales are paused. The boards return after their tests.",
+      "platforms": [
+        "Hardware"
+      ],
+      "scope": "The Weigh Station Display and NFC Tag Reader circuit boards of ThompsonFabco.",
+      "proof": [
+        {
+          "file": "station/panel/BENCH-14.md",
+          "has": "**Physical hardware tests remain outstanding.**"
+        },
+        {
+          "file": "station/PANEL.md",
+          "has": "physical-panel testing, including link stability during speech, remains unconfirmed"
+        }
+      ],
+      "result": "Built; hardware tests are outstanding.",
+      "test_result": "not run for this row",
+      "limit": "Not on sale. Building one from the published designs stays possible.",
+      "wording": [
+        "Board sales are paused. The boards return after their tests."
+      ],
+      "places": [
+        {
+          "repo": "site",
+          "file": "index.html"
+        },
+        {
+          "repo": "site",
+          "file": "hardware/index.html"
+        },
+        {
+          "repo": "site",
+          "file": "faq/index.html"
+        },
+        {
+          "repo": "site",
+          "file": "guides/diy-filament-weigh-station.html"
+        },
+        {
+          "repo": "site",
+          "file": "guides/nfc-filament-spool-tracking.html"
+        }
+      ],
+      "date": "2026-12-28"
     }
   ]
 }
