@@ -1,9 +1,9 @@
 {
   "made_by": "tools/claims.py copy; do not edit",
   "release": "0.8.2",
-  "commit": "c9d4e115620d2834da0210bee19b3b09bd9940d3",
+  "commit": "d674c1bbafd4c41a8a2b161643666d6abb9018d3",
   "preview": true,
-  "checksum": "a75823c24b3d2f95ca109a4181e1ff00f86ee08e268b5c37dca3130ddf16bdef",
+  "checksum": "48a81bb27370e06965263ec8d27663c94147383d932a86a527026dd35dcc3de4",
   "claims": [
     {
       "id": "sample-data",
@@ -26,7 +26,7 @@
         }
       ],
       "result": "The Hub refuses to switch the demo on.",
-      "test_result": "not run for this row",
+      "test_result": "the named tests passed at v0.8.2 on Linux, 2026-12-27",
       "limit": "The first-run screen still offers it.",
       "wording": [
         "Sample data cannot be switched on in this release."
@@ -67,7 +67,7 @@
         }
       ],
       "result": "In the code; no run on a printer.",
-      "test_result": "not run for this row",
+      "test_result": "the named tests passed at v0.8.2 on Linux, 2026-12-27",
       "limit": "Other Prusa models are not claimed.",
       "wording": [
         "Prusa CORE One L support is experimental and not confirmed on a printer.",
@@ -121,7 +121,7 @@
         }
       ],
       "result": "In the code with a page on the Hub.",
-      "test_result": "not run for this row",
+      "test_result": "the named tests passed at v0.8.2 on Linux, 2026-12-27",
       "limit": "No events about spools or prints.",
       "wording": [
         "Hub webhooks Limited Four events only: Hub started, Hub updated, backup finished and backup failed."
@@ -193,13 +193,16 @@
           "has": "code=\"ru\""
         },
         {
+          "file": "server/tests/test_languages.py"
+        },
+        {
           "file": "android/app/src/main/res/xml/locales_config.xml",
           "has": "\"en\"",
           "lacks": "\"de\""
         }
       ],
       "result": "Language packs for the Hub and web app; one language in the Android app.",
-      "test_result": "not run for this row",
+      "test_result": "the named tests passed at v0.8.2 on Linux, 2026-12-27",
       "limit": "No person has reviewed German or Russian.",
       "wording": [
         "Interface languages English, German and Russian for the Hub and web app (German and Russian are machine-translated); the Android app is English only Many community translations"
