@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://thompsonfabco.com/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://thompsonfabco.com/docs.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://thompsonfabco.com/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://thompsonfabco.com/docs.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://thompsonfabco.com/automation/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/bambu-lab/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/changelog/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/compatibility/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/compatibility/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://thompsonfabco.com/demo/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/00-core-hub.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://thompsonfabco.com/diagrams/01-spoolman.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://thompsonfabco.com/diagrams/01-spoolman.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/02-ai-intake.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/03-local-intake.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/04-orders.html</loc><lastmod>2026-12-15</lastmod></url>
@@ -23,10 +23,10 @@
   <url><loc>https://thompsonfabco.com/diagrams/13-updates.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/14-enterprise.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://thompsonfabco.com/diagrams/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://thompsonfabco.com/enterprise/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/enterprise/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://thompsonfabco.com/faq/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://thompsonfabco.com/features/backups-updates.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/features/filament-inventory.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://thompsonfabco.com/features/backups-updates.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://thompsonfabco.com/features/filament-inventory.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://thompsonfabco.com/features/label-recognition.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/features/nfc-spool-identification.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/features/printer-dashboard.html</loc><lastmod>2026-12-28</lastmod></url>
@@ -39,13 +39,13 @@
   <url><loc>https://thompsonfabco.com/guides/spoolman-automatic-filament-tracking.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/hardware/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://thompsonfabco.com/home-assistant/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/klipper/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/klipper/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://thompsonfabco.com/local-ai/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/print-farms/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/remote-access/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://thompsonfabco.com/roadmap/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/security/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/security/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://thompsonfabco.com/slicer-sync/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/spoolman-integration/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://thompsonfabco.com/compare/spoolman/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://thompsonfabco.com/spoolman-integration/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://thompsonfabco.com/compare/spoolman/</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
