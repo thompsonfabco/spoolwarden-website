@@ -1,8 +1,8 @@
 {
   "made_by": "tools/claims.py copy; do not edit",
   "release": "0.9.0",
-  "commit": "4013008ac48691e3b2b66cd03c53b58fc6b1b9f7",
-  "preview": true,
+  "commit": "b86812a3016d39de146b53451d3c6a61ed3c70f8",
+  "preview": false,
   "checksum": "154cef3948761678e02078442c5eea4d26db320398a202afb360daf7efd612aa",
   "claims": [
     {
