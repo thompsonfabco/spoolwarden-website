@@ -1,5 +1,5 @@
 {
-  "release": "0.8.2",
+  "release": "0.9.0",
   "history": {
     "compare/spoolman/index.html": [
       "Spoolwarden. Spoolwarden 0.8.0 and later no"
@@ -22,14 +22,16 @@
     ],
     "features/backups-updates.html": [
       "be migrated manually from 0.7.7",
-      "Full 0.8.0 guide ↗"
+      "Full 0.8.0 guide \u2197",
+      "a moved Hub cannot go back to 0.8.2."
     ],
     "features/filament-inventory.html": [
       "Spoolwarden 0.8.0 keeps its own",
       "Spoolman-backed Hub from 0.7.7 using the manual",
       "from 0.7.7 using the manual 0.8.0 migration. Spool,",
       "address or database file in 0.8.0",
-      "scheduled to be removed in 0.9.0."
+      "scheduled to be removed in 0.10.0.",
+      "An import that 0.8.2 left unfinished"
     ],
     "guides/spoolman-automatic-filament-tracking.html": [
       "From 0.8.0, register each"
@@ -39,7 +41,7 @@
       "passkeys arrived in v0.7.2.",
       "Spoolman-backed Hub to 0.8.0. Turn off",
       "automatic updates, get to 0.7.7, and rehearse on",
-      "Full 0.8.0 migration guide ↗"
+      "Full 0.8.0 migration guide \u2197"
     ],
     "local-ai/index.html": [
       "moved into Spoolwarden in 0.8.0"
@@ -60,9 +62,12 @@
       "olwarden/releases/download/v0.8.0/get.sh | sudo",
       "| sudo bash -s -- --version 0.8.0 --migrate",
       "tools are available in 0.8.0 and are scheduled",
-      "scheduled for removal in 0.9.0. See the",
+      "scheduled for removal in 0.10.0. See the",
       "o/Spoolwarden/releases/tag/v0.8.0",
       "the move. Reinstalling 0.7.7 leaves the built-"
+    ],
+    "enterprise/index.html": [
+      "a moved Hub cannot go back to 0.8.2."
     ]
   }
 }

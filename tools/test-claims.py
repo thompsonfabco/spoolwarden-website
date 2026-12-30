@@ -2,7 +2,7 @@
 """Prove that the claim check turns red for each change made on purpose, and rehearse the next release.
 
 Run with Python 3 and git; no browser, no network, nothing outside a temporary folder. The next release is
-invented here (0.9.0, one row ending and one beginning) and nothing is published.
+invented here (one row ending and one beginning) and nothing is published.
 """
 import copy
 import importlib.util
@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]  # the site
 SPEC = importlib.util.spec_from_file_location("site_claims", ROOT / "tools" / "claims.py")  # the tool under test
 claims = importlib.util.module_from_spec(SPEC)  # the tool, loaded from its file
 SPEC.loader.exec_module(claims)
+NOW = json.loads((ROOT / "content" / "release.json").read_text(encoding="utf-8"))["release"]  # the release shown
+MAJOR, MINOR = claims.version(NOW)[:2]  # the parts the invented releases count on from
+NEXT, AFTER = f"{MAJOR}.{MINOR + 1}.0", f"{MAJOR}.{MINOR + 2}.0"  # the rehearsed release and one nobody checked for
 
 
 def git(where, *args):
@@ -53,17 +56,17 @@ def main():
         site, hub = work / "site", work / "hub"
         shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns(".git", "__pycache__"))
         data = {"claims": copy.deepcopy(real["claims"])}
-        take(site, hub, hub_with(hub, data), "0.8.2")
+        take(site, hub, hub_with(hub, data), NOW)
         assert claims.check(site, hub) == ([], []), claims.check(site, hub)
 
         # one row changed to "planned": every page that states it is named
         changed = copy.deepcopy(data)
         row = next(r for r in changed["claims"] if r["id"] == "prusa")
         row["state"] = "planned"
-        take(site, hub, hub_with(hub, changed), "0.8.2")
+        take(site, hub, hub_with(hub, changed), NOW)
         listed = {p["file"] for p in row["places"] if p["repo"] == "site"}
         assert named(claims.check(site, hub)[0], "the list says planned") == listed
-        take(site, hub, hub_with(hub, data), "0.8.2")
+        take(site, hub, hub_with(hub, data), NOW)
 
         # a page changed alone: its words, then its state
         page = site / "compatibility" / "index.html"
@@ -119,7 +122,7 @@ def main():
         # another release number where the page has no such history, even one that stands in the history elsewhere
         page = site / "index.html"
         before = page.read_bytes()
-        for new_text in (b"<p>New in Spoolwarden 0.9.0</p>", b"<p>Spoolwarden 0.8.0 with made-up data</p>"):
+        for new_text in (f"<p>New in Spoolwarden {NEXT}</p>".encode(), b"<p>Spoolwarden 0.8.0 with made-up data</p>"):
             page.write_bytes(before.replace(b"</body>", new_text + b"</body>"))
             assert any("index.html: names release" in line for line in claims.check(site, hub)[0]), new_text
         page.write_bytes(before)
@@ -127,55 +130,55 @@ def main():
         # the release number changed at its one place only
         conf = site / "content" / "release.json"
         kept = conf.read_text(encoding="utf-8")
-        conf.write_text(kept.replace('"release": "0.8.2"', '"release": "0.9.0"'), encoding="utf-8")
+        conf.write_text(kept.replace(f'"release": "{NOW}"', f'"release": "{NEXT}"'), encoding="utf-8")
         wrong = claims.check(site, hub)[0]
         numbered = {name for name, text in claims.pages(site)
-                    if "v0.8.2" in text and name.endswith(".html") and not name.startswith("changelog/")}
-        assert numbered and numbered <= named(wrong, "the site is for 0.9.0"), (numbered, wrong)
-        assert any("content/claims.json is for 0.8.2" in line for line in wrong)
+                    if f"v{NOW}" in text and name.endswith(".html") and not name.startswith("changelog/")}
+        assert numbered and numbered <= named(wrong, f"the site is for {NEXT}"), (numbered, wrong)
+        assert any(f"content/claims.json is for {NOW}" in line for line in wrong)
         conf.write_text(kept, encoding="utf-8")
 
-        # rehearsal of 0.9.0: the sample-data row ends with 0.8.2 and an invented one begins
+        # rehearsal of the next release: the boards row ends with the present one and an invented one begins
         coming = copy.deepcopy(data)
-        old = next(r for r in coming["claims"] if r["id"] == "sample-data")
+        old = next(r for r in coming["claims"] if r["id"] == "boards")
+        said, state = old["wording"][0], old["state"]
         new = copy.deepcopy(old)
-        old["until"] = "0.8.2"
-        new.update({"from": "0.9.0", "state": "released", "wording": ["Invented for the rehearsal: sample data can be switched on."]})
+        new.update({"from": NEXT, "state": "released", "wording": ["Invented for the rehearsal: the boards are on sale."]})
         for r in list(coming["claims"]):
             if r is old:
                 continue
-            if r["until"] == "0.8.2":  # it ends with this release; an invented successor says the same
-                coming["claims"].append(dict(r, **{"from": "0.9.0", "until": "", "checked_for": "0.9.0"}))
+            if r["until"] == NOW:  # it ends with this release; an invented successor says the same
+                coming["claims"].append(dict(r, **{"from": NEXT, "until": "", "checked_for": NEXT}))
             else:
-                r["checked_for"] = "0.9.0"
-        new["checked_for"], new["until"] = "0.9.0", ""
+                r["checked_for"] = NEXT
+        old["until"] = NOW
+        new["checked_for"], new["until"] = NEXT, ""
         coming["claims"].append(new)
         commit = hub_with(hub, coming)
-        claims.set_release(site, "0.9.0")
-        made = take(site, hub, commit, "0.9.0")
+        claims.set_release(site, NEXT)
+        made = take(site, hub, commit, NEXT)
         ids = [r["id"] for r in made["claims"]]
         assert sorted(ids) == sorted(r["id"] for r in real["claims"])
-        assert next(r for r in made["claims"] if r["id"] == "sample-data")["from"] == "0.9.0"
+        assert next(r for r in made["claims"] if r["id"] == "boards")["from"] == NEXT
         wrong = claims.check(site, hub)[0]
         places = {p["file"] for p in new["places"] if p["repo"] == "site"}
-        assert {line.split(":")[0] for line in wrong} == places and all("sample-data" in line for line in wrong), wrong
+        assert places and {line.split(":")[0] for line in wrong} == places and all("boards" in line for line in wrong), wrong
         for name in places:
             path = site / name
             path.write_bytes(path.read_bytes().replace(
-                b'data-state="deferred">Sample data cannot be switched on in this release.',
-                b'data-state="released">Invented for the rehearsal: sample data can be switched on.'))
+                f'data-state="{state}">{said}'.encode(), f'data-state="released">{new["wording"][0]}'.encode()))
         assert claims.check(site, hub) == ([], []), claims.check(site, hub)
         for name in ("index.html", "docs.html"):
             text = (site / name).read_text(encoding="utf-8")
-            assert "v0.8.2" not in text and ("0.9.0" in text), name
+            assert f"v{NOW}" not in text and (NEXT in text), name
         # a row nobody has checked for the release is refused
         try:
-            take(site, hub, commit, "0.10.0")
+            take(site, hub, commit, AFTER)
         except ValueError as err:
-            assert "not checked for 0.10.0" in str(err)
+            assert f"not checked for {AFTER}" in str(err)
         else:
             raise AssertionError("a stale row was copied")
-    print("claim checks: every change made on purpose was caught; the 0.9.0 rehearsal passed")
+    print("claim checks: every change made on purpose was caught; the rehearsal of the next release passed")
 
 
 if __name__ == "__main__":
