@@ -1,9 +1,9 @@
 {
   "made_by": "tools/claims.py copy; do not edit",
   "release": "0.9.0",
-  "commit": "b86812a3016d39de146b53451d3c6a61ed3c70f8",
+  "commit": "731b750a3f335ff82536d27f770ba9d158c43e7c",
   "preview": false,
-  "checksum": "154cef3948761678e02078442c5eea4d26db320398a202afb360daf7efd612aa",
+  "checksum": "636c49d25a5498bd704f36d54441a6a7675afc32deb3eddf8d4c89415d414409",
   "claims": [
     {
       "id": "prusa",
@@ -345,7 +345,7 @@
       "until": "",
       "checked_for": "0.9.0",
       "state": "built-not-qualified",
-      "sentence": "Board sales are paused. The boards return after their tests.",
+      "sentence": "Boards are not for sale. The designs are open, so you can build your own.",
       "platforms": [
         "Hardware"
       ],
@@ -364,7 +364,7 @@
       "test_result": "not run for this row",
       "limit": "Not on sale. Building one from the published designs stays possible.",
       "wording": [
-        "Board sales are paused. The boards return after their tests."
+        "Boards are not for sale. The designs are open, so you can build your own."
       ],
       "places": [
         {
@@ -388,7 +388,7 @@
           "file": "guides/nfc-filament-spool-tracking.html"
         }
       ],
-      "date": "2026-12-28"
+      "date": "2026-12-31"
     },
     {
       "id": "android-app",
